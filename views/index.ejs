@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+    <div>
+        <h2>All Genres</h2>
+        <% if (allGenres.length === 0) { %>
+            <p>Genre list is empty</p>
+        <% } else { %> 
+            <ul>
+                <% for (const genre of allGenres) { %>
+                        <%- include('genres/genre', { genre }); %>
+                <% } %>
+            </ul>
+        <% } %>
+    </div>
+    <div>
+        <h2>All Developers</h2>
+        <% if (allDevelopers.length === 0) { %>
+            <p>Developer list is empty</p>
+        <% } else { %>
+            <ul>
+                <% for (const developer of allDevelopers) { %>
+                        <%- include('developers/developer', { developer }); %>
+                <% } %>
+            </ul>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= game.game_name %></title>
+</head>
+<body>
+    <h1><%= game.game_name %></h1>
+    <div>
+        <p>Price: RM <%= game.price_rm %></p>
+        <p>Rating: <%= game.rating_ign ? game.rating_ign : 'No Rating Yet!' %></p>
+        <p>Release Year: <%= game.release_year %></p>
+        <p>Genre: <a href="/genres/<%= game.genre_id %>"><%= game.label %></a></p>
+        <p>Developer: <a href="/developers/<%= game.developer_id %>"><%= game.developer_name %></a></p>
+        <p>Stock amount: <%= game.stock_amount %></p>
+    </div>
+    <a href="/">Home</a>
+</body>
+</html>

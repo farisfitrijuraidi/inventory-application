@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= genre.label %></title>
+</head>
+<body>
+    <h1><%= genre.label %></h1>
+    <div>
+        <% if (genreGames.length === 0) { %>
+            <p>Game list is empty</p>
+        <% } else { %> 
+            <ul>
+                <% for (const game of genreGames) { %>
+                        <%- include('../games/game', { game }); %>
+                <% } %>
+            </ul>
+        <% } %>
+    </div>
+    <a href="/">Home</a>
+</body>
+</html>
