@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+    <%- include("../partials/errors.ejs") %>
+    <form method="POST" action="/genres/new">
+        <label>
+            Genre
+            <input name="label" id="label" type="text" value="<%= locals.genre ? locals.genre.label : '' %>" required>
+        </label>
+        <button type="submit">Submit</button>
+    </form>
+    <a href="/">Home</a>
+</body>
+</html>
