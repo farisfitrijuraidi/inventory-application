@@ -67,6 +67,22 @@ const createQueries = (dbPool) => {
         await dbPool.query("INSERT INTO genre (label) VALUES ($1)", [label]);
     };
 
+    const getDeveloperByName = async (name) => {
+        const { rows } = await dbPool.query(
+            "SELECT * FROM developer WHERE LOWER(name) = LOWER($1)",
+            [name],
+        );
+        return rows[0];
+    };
+
+    const insertDeveloper = async (developer) => {
+        const { name, country } = developer;
+        await dbPool.query(
+            "INSERT INTO developer (name, country) VALUES ($1, $2)",
+            [name, country],
+        );
+    };
+
     return {
         getAllGenres,
         getOneGenreById,
@@ -77,6 +93,8 @@ const createQueries = (dbPool) => {
         getGameDetailsById,
         getGenreByLabel,
         insertGenre,
+        getDeveloperByName,
+        insertDeveloper,
     };
 };
 
