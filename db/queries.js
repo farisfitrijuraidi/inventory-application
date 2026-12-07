@@ -83,6 +83,39 @@ const createQueries = (dbPool) => {
         );
     };
 
+    const getGameByNameAndReleaseYear = async (gameName, releaseYear) => {
+        const { rows } = await dbPool.query(
+            "SELECT * FROM game WHERE LOWER(name) = LOWER($1) AND release_year = $2",
+            [gameName, releaseYear],
+        );
+        return rows[0];
+    };
+
+    const insertGame = async (game) => {
+        const {
+            name,
+            price_rm,
+            release_year,
+            rating_ign,
+            stock_amount,
+            genre_id,
+            developer_id,
+        } = game;
+        const { rows } = await dbPool.query(
+            "INSERT INTO game (name, price_rm, release_year, rating_ign, stock_amount, genre_id, developer_id) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id",
+            [
+                name,
+                price_rm,
+                release_year,
+                rating_ign,
+                stock_amount,
+                genre_id,
+                developer_id,
+            ],
+        );
+        return rows[0];
+    };
+
     return {
         getAllGenres,
         getOneGenreById,
@@ -95,6 +128,8 @@ const createQueries = (dbPool) => {
         insertGenre,
         getDeveloperByName,
         insertDeveloper,
+        getGameByNameAndReleaseYear,
+        insertGame,
     };
 };
 

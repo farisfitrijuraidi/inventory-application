@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+    <%- include("../partials/errors.ejs") %>
+    <form method="POST" action="/games/new">
+        <label>
+            Name
+            <input name="name" id="name" type="text" value="<%= locals.game ? locals.game.name : '' %>" required>
+        </label>
+        <label>
+            Price (RM)
+            <input name="price_rm" id="price_rm" type="number" min="0" max="99999999.99" step="0.01" value="<%= locals.game ? locals.game.price_rm : '' %>" required>
+        </label>
+        <label>
+            Release Year
+            <input name="release_year" id="release_year" type="number" min="1980" max="2100" value="<%= locals.game ? locals.game.release_year : '' %>" required>
+        </label>
+        <label>
+            IGN Rating
+            <input name="rating_ign" id="rating_ign" type="number" min="1" max="10" step="0.1" value="<%= locals.game ? locals.game.rating_ign : '' %>">
+        </label>
+        <label>
+            Stock Amount
+            <input name="stock_amount" id="stock_amount" type="number" min="0" value="<%= locals.game ? locals.game.stock_amount : '' %>" required>
+        </label>
+        <label>
+            Genre
+            <select name="genre_id" id="genre_id" required>
+                <option value="">-- Select a genre --</option>
+                <% genres.forEach(genre => { %>
+                    <% if (locals.game && Number(locals.game.genre_id) === Number(genre.id)) { %>
+                        <option value="<%= genre.id %>" selected><%= genre.label %></option>
+                    <% } else { %> 
+                        <option value="<%= genre.id %>"><%= genre.label %></option>
+                    <% } %>
+                <% }) %>
+            </select>
+        </label>
+        <label>
+            Developer
+            <select name="developer_id" id="developer_id" required>
+                <option value="">-- Select a developer --</option>
+                <% developers.forEach(developer => { %>
+                    <% if (locals.game && Number(locals.game.developer_id) === Number(developer.id)) { %>
+                    <option value="<%= developer.id %>" selected><%= developer.name %></option>
+                    <% } else { %> 
+                        <option value="<%= developer.id %>"><%= developer.name %></option>
+                    <% } %>
+                <% }) %>
+            </select>
+        </label>
+        <button type="submit">Submit</button>
+    </form>
+    <a href="/">Home</a>
+</body>
+</html>

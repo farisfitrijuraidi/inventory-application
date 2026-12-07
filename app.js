@@ -19,7 +19,11 @@ app.use("/games", gameRouter);
 
 app.use((err, req, res, next) => {
     console.error(err);
-    res.status(err.statusCode || 500).send(err.message);
+    if (err.statusCode === 404) {
+        res.status(404).send(err.message);
+    } else {
+        res.status(500).send("Internal Server Error");
+    }
 });
 
 app.listen(PORT, (error) => {
