@@ -6,7 +6,7 @@
 <body>
     <h1><%= title %></h1>
     <%- include("../partials/errors.ejs") %>
-    <form method="POST" action="/genres/new">
+    <form method="POST" action="/genres/<%= formAction %>">
         <label>
             Genre
             <input name="label" id="label" type="text" value="<%= locals.genre ? locals.genre.label : '' %>" required>

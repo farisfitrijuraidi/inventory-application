@@ -5,6 +5,7 @@
 </head>
 <body>
     <h1><%= genre.label %></h1>
+    <a href="/genres/<%= formAction %>">Edit Genre</a>
     <div>
         <% if (genreGames.length === 0) { %>
             <p>Game list is empty</p>

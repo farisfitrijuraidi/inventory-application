@@ -32,12 +32,19 @@ const createGenreController = (database) => {
             if (!genre) {
                 throw new CustomNotFoundError("Genre Not Found!");
             }
-            res.render("genres/genreDetails", { genre, genreGames });
+            res.render("genres/genreDetails", {
+                genre,
+                genreGames,
+                formAction: `${genreId}/edit`,
+            });
         },
     ];
 
     const getNewForm = (req, res) => {
-        res.render("genres/genreForm", { title: "Add Genre" });
+        res.render("genres/genreForm", {
+            title: "Add Genre",
+            formAction: "new",
+        });
     };
 
     const postNewForm = [
@@ -49,6 +56,7 @@ const createGenreController = (database) => {
                     title: "Add Genre",
                     errors: errors.array(),
                     genre: { label: req.body.label },
+                    formAction: "new",
                 });
             }
             const { label } = matchedData(req);
@@ -60,6 +68,7 @@ const createGenreController = (database) => {
                         { msg: `${duplicateLabel.label} already exists!` },
                     ],
                     genre: { label: req.body.label },
+                    formAction: "new",
                 });
             }
             await database.insertGenre(label);
@@ -67,10 +76,83 @@ const createGenreController = (database) => {
         },
     ];
 
+    const getUpdateForm = [
+        validateGenreId,
+        async (req, res) => {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                throw new CustomNotFoundError("Genre Not Found!");
+            }
+            const { genreId } = matchedData(req);
+
+            const genre = await database.getOneGenreById(genreId);
+
+            if (!genre) {
+                throw new CustomNotFoundError("Genre Not Found!");
+            }
+            res.render("genres/genreForm", {
+                title: "Update Genre",
+                genre,
+                formAction: `${genreId}/edit`,
+            });
+        },
+    ];
+
+    const postUpdateForm = [
+        validateGenreId,
+        validateGenre,
+        async (req, res) => {
+            const errors = validationResult(req);
+            const allErrors = errors.array();
+            const idErrors = allErrors.filter(
+                (err) => err.location === "params",
+            );
+            const bodyErrors = allErrors.filter(
+                (err) => err.location === "body",
+            );
+
+            if (idErrors.length > 0) {
+                throw new CustomNotFoundError("Genre Not Found!");
+            }
+            const { genreId } = matchedData(req);
+            const genre = await database.getOneGenreById(genreId);
+            if (!genre) {
+                throw new CustomNotFoundError("Genre Not Found!");
+            } else if (bodyErrors.length > 0) {
+                return res.status(400).render("genres/genreForm", {
+                    title: "Update Genre",
+                    errors: bodyErrors,
+                    genre: { label: req.body.label },
+                    formAction: `${genreId}/edit`,
+                });
+            }
+
+            const { label } = matchedData(req);
+            const duplicateLabel = await database.getGenreByLabelDiffRow(
+                label,
+                genreId,
+            );
+            if (duplicateLabel) {
+                return res.status(400).render("genres/genreForm", {
+                    title: "Update Genre",
+                    errors: [
+                        { msg: `${duplicateLabel.label} already exists!` },
+                    ],
+                    genre: { label: req.body.label },
+                    formAction: `${genreId}/edit`,
+                });
+            }
+            await database.updateGenre(genreId, label);
+            res.redirect(`/genres/${genreId}`);
+        },
+    ];
+
     return {
         getGenre,
         getNewForm,
         postNewForm,
+        getUpdateForm,
+        postUpdateForm,
     };
 };
 
