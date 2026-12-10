@@ -131,6 +131,21 @@ const createQueries = (dbPool) => {
         return rows[0];
     };
 
+    const updateDeveloper = async (id, name, country) => {
+        await dbPool.query(
+            "UPDATE developer SET name = $2, country = $3 WHERE id = $1",
+            [id, name, country],
+        );
+    };
+
+    const getDeveloperByNameDiffRow = async (id, name) => {
+        const { rows } = await dbPool.query(
+            "SELECT * FROM developer WHERE LOWER(name) = LOWER($2) AND id != $1",
+            [id, name],
+        );
+        return rows[0];
+    };
+
     return {
         getAllGenres,
         getOneGenreById,
@@ -147,6 +162,8 @@ const createQueries = (dbPool) => {
         insertGame,
         updateGenre,
         getGenreByLabelDiffRow,
+        updateDeveloper,
+        getDeveloperByNameDiffRow,
     };
 };
 

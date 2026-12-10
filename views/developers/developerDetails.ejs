@@ -5,6 +5,7 @@
 </head>
 <body>
     <h1><%= developer.country ? `${developer.name} - ${developer.country}` : developer.name %></h1>
+    <a href="/developers/<%= formAction %>">Edit Developer</a>
     <div>
         <% if (developerGames.length === 0) { %>
             <p>Game list is empty</p>
