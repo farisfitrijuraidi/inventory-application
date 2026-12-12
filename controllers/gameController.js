@@ -54,6 +54,34 @@ const validateGameId = [
 ];
 
 const createGameController = (database) => {
+    const errorMsgRender = async (
+        title,
+        error,
+        response,
+        request,
+        actionUrl,
+    ) => {
+        const [genres, developers] = await Promise.all([
+            database.getAllGenres(),
+            database.getAllDevelopers(),
+        ]);
+        return response.status(400).render("games/gameForm", {
+            title: title,
+            errors: error,
+            genres,
+            developers,
+            game: {
+                name: request.body.name,
+                price_rm: request.body.price_rm,
+                release_year: request.body.release_year,
+                rating_ign: request.body.rating_ign,
+                stock_amount: request.body.stock_amount,
+                genre_id: request.body.genre_id,
+                developer_id: request.body.developer_id,
+            },
+            formAction: actionUrl,
+        });
+    };
     const getGameDetails = [
         validateGameId,
         async (req, res) => {
@@ -68,7 +96,10 @@ const createGameController = (database) => {
             if (!game) {
                 throw new CustomNotFoundError("Game Not Found!");
             }
-            res.render("games/gameDetails", { game });
+            res.render("games/gameDetails", {
+                game,
+                formAction: `${gameId}/edit`,
+            });
         },
     ];
 
@@ -77,7 +108,12 @@ const createGameController = (database) => {
             database.getAllGenres(),
             database.getAllDevelopers(),
         ]);
-        res.render("games/gameForm", { title: "Add Game", genres, developers });
+        res.render("games/gameForm", {
+            title: "Add Game",
+            genres,
+            developers,
+            formAction: "new",
+        });
     };
 
     const postNewForm = [
@@ -85,25 +121,13 @@ const createGameController = (database) => {
         async (req, res) => {
             const errors = validationResult(req);
             if (!errors.isEmpty()) {
-                const [genres, developers] = await Promise.all([
-                    database.getAllGenres(),
-                    database.getAllDevelopers(),
-                ]);
-                return res.status(400).render("games/gameForm", {
-                    title: "Add Game",
-                    errors: errors.array(),
-                    genres,
-                    developers,
-                    game: {
-                        name: req.body.name,
-                        price_rm: req.body.price_rm,
-                        release_year: req.body.release_year,
-                        rating_ign: req.body.rating_ign,
-                        stock_amount: req.body.stock_amount,
-                        genre_id: req.body.genre_id,
-                        developer_id: req.body.developer_id,
-                    },
-                });
+                return await errorMsgRender(
+                    "Add Game",
+                    errors.array(),
+                    res,
+                    req,
+                    "new",
+                );
             }
             const {
                 name,
@@ -139,25 +163,13 @@ const createGameController = (database) => {
                 });
             }
             if (errorMessage.length > 0) {
-                const [genres, developers] = await Promise.all([
-                    database.getAllGenres(),
-                    database.getAllDevelopers(),
-                ]);
-                return res.status(400).render("games/gameForm", {
-                    title: "Add Game",
-                    errors: errorMessage,
-                    genres,
-                    developers,
-                    game: {
-                        name: req.body.name,
-                        price_rm: req.body.price_rm,
-                        release_year: req.body.release_year,
-                        rating_ign: req.body.rating_ign,
-                        stock_amount: req.body.stock_amount,
-                        genre_id: req.body.genre_id,
-                        developer_id: req.body.developer_id,
-                    },
-                });
+                return await errorMsgRender(
+                    "Add Game",
+                    errorMessage,
+                    res,
+                    req,
+                    "new",
+                );
             }
             const game = {
                 name,
@@ -173,10 +185,136 @@ const createGameController = (database) => {
         },
     ];
 
+    const getUpdateForm = [
+        validateGameId,
+        async (req, res) => {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                throw new CustomNotFoundError("Game Not Found!");
+            }
+            const { gameId } = matchedData(req);
+
+            const game = await database.getGameDetailsById(gameId);
+
+            if (!game) {
+                throw new CustomNotFoundError("Game Not Found!");
+            }
+            const [genres, developers] = await Promise.all([
+                database.getAllGenres(),
+                database.getAllDevelopers(),
+            ]);
+            const { game_name: name, ...rest } = game;
+            const updatedGame = { name, ...rest };
+
+            res.render("games/gameForm", {
+                title: "Update Game",
+                game: updatedGame,
+                genres,
+                developers,
+                formAction: `${gameId}/edit`,
+            });
+        },
+    ];
+
+    const postUpdateForm = [
+        validateGameId,
+        validateGame,
+        async (req, res) => {
+            const errors = validationResult(req);
+            const allErrors = errors.array();
+            const idErrors = allErrors.filter(
+                (err) => err.location === "params",
+            );
+            const bodyErrors = allErrors.filter(
+                (err) => err.location === "body",
+            );
+
+            if (idErrors.length > 0) {
+                throw new CustomNotFoundError("Game Not Found!");
+            }
+            const { gameId } = matchedData(req);
+            const game = await database.getGameDetailsById(gameId);
+
+            if (!game) {
+                throw new CustomNotFoundError("Game Not Found!");
+            } else if (bodyErrors.length > 0) {
+                return await errorMsgRender(
+                    "Update Game",
+                    bodyErrors,
+                    res,
+                    req,
+                    `${gameId}/edit`,
+                );
+            }
+
+            const {
+                name,
+                price_rm,
+                release_year,
+                rating_ign,
+                stock_amount,
+                genre_id,
+                developer_id,
+            } = matchedData(req, {
+                includeOptionals: true,
+            });
+            const errorMessage = [];
+            const [duplicateCheck, genreCheck, developerCheck] =
+                await Promise.all([
+                    database.getGameByNameReleaseYearDiffRow(
+                        gameId,
+                        name,
+                        release_year,
+                    ),
+                    database.getOneGenreById(genre_id),
+                    database.getOneDeveloperById(developer_id),
+                ]);
+            if (duplicateCheck) {
+                errorMessage.push({
+                    msg: `${duplicateCheck.name} (${duplicateCheck.release_year}) already exists!`,
+                });
+            }
+            if (!genreCheck) {
+                errorMessage.push({
+                    msg: `The selected genre does not exist!`,
+                });
+            }
+            if (!developerCheck) {
+                errorMessage.push({
+                    msg: `The selected developer does not exist!`,
+                });
+            }
+
+            if (errorMessage.length > 0) {
+                return await errorMsgRender(
+                    "Update Game",
+                    errorMessage,
+                    res,
+                    req,
+                    `${gameId}/edit`,
+                );
+            }
+
+            const gameObj = {
+                name,
+                price_rm,
+                release_year,
+                rating_ign,
+                stock_amount,
+                genre_id,
+                developer_id,
+            };
+            await database.updateGame(gameId, gameObj);
+            res.redirect(`/games/${gameId}`);
+        },
+    ];
+
     return {
         getGameDetails,
         getNewForm,
         postNewForm,
+        getUpdateForm,
+        postUpdateForm,
     };
 };
 

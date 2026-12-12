@@ -5,6 +5,8 @@ const gameRouter = Router();
 
 gameRouter.get("/new", gameController.getNewForm);
 gameRouter.post("/new", gameController.postNewForm);
+gameRouter.get("/:gameId/edit", gameController.getUpdateForm);
+gameRouter.post("/:gameId/edit", gameController.postUpdateForm);
 gameRouter.get("/:gameId", gameController.getGameDetails);
 
 export default gameRouter;

@@ -146,6 +146,39 @@ const createQueries = (dbPool) => {
         return rows[0];
     };
 
+    const updateGame = async (id, game) => {
+        const {
+            name,
+            price_rm,
+            release_year,
+            rating_ign,
+            stock_amount,
+            genre_id,
+            developer_id,
+        } = game;
+        await dbPool.query(
+            "UPDATE game SET name = $2, price_rm = $3, release_year = $4, rating_ign = $5, stock_amount = $6, genre_id = $7, developer_id = $8 WHERE id = $1",
+            [
+                id,
+                name,
+                price_rm,
+                release_year,
+                rating_ign,
+                stock_amount,
+                genre_id,
+                developer_id,
+            ],
+        );
+    };
+
+    const getGameByNameReleaseYearDiffRow = async (id, name, release_year) => {
+        const { rows } = await dbPool.query(
+            "SELECT * FROM game WHERE LOWER(name) = LOWER($2) AND release_year = $3 AND id != $1",
+            [id, name, release_year],
+        );
+        return rows[0];
+    };
+
     return {
         getAllGenres,
         getOneGenreById,
@@ -164,6 +197,8 @@ const createQueries = (dbPool) => {
         getGenreByLabelDiffRow,
         updateDeveloper,
         getDeveloperByNameDiffRow,
+        updateGame,
+        getGameByNameReleaseYearDiffRow,
     };
 };
 

@@ -5,6 +5,7 @@
 </head>
 <body>
     <h1><%= game.game_name %></h1>
+    <a href="/games/<%= formAction %>">Edit Game</a>
     <div>
         <p>Price: RM <%= game.price_rm %></p>
         <p>Rating: <%= game.rating_ign ? game.rating_ign : 'No Rating Yet!' %></p>
