@@ -14,6 +14,9 @@
         <p>Developer: <a href="/developers/<%= game.developer_id %>"><%= game.developer_name %></a></p>
         <p>Stock amount: <%= game.stock_amount %></p>
     </div>
+    <form method="post" action="/games/<%= deleteAction %>">
+        <button type="submit" onclick="return confirm('Delete this game?');">Delete</button>
+    </form>
     <a href="/">Home</a>
 </body>
 </html>

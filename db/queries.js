@@ -179,6 +179,18 @@ const createQueries = (dbPool) => {
         return rows[0];
     };
 
+    const deleteGame = async (id) => {
+        await dbPool.query("DELETE FROM game WHERE id = $1", [id]);
+    };
+
+    const deleteGenre = async (id) => {
+        await dbPool.query("DELETE FROM genre WHERE id = $1", [id]);
+    };
+
+    const deleteDeveloper = async (id) => {
+        await dbPool.query("DELETE FROM developer WHERE id = $1", [id]);
+    };
+
     return {
         getAllGenres,
         getOneGenreById,
@@ -199,6 +211,9 @@ const createQueries = (dbPool) => {
         getDeveloperByNameDiffRow,
         updateGame,
         getGameByNameReleaseYearDiffRow,
+        deleteGame,
+        deleteGenre,
+        deleteDeveloper,
     };
 };
 

@@ -99,6 +99,7 @@ const createGameController = (database) => {
             res.render("games/gameDetails", {
                 game,
                 formAction: `${gameId}/edit`,
+                deleteAction: `${gameId}/delete`,
             });
         },
     ];
@@ -309,12 +310,33 @@ const createGameController = (database) => {
         },
     ];
 
+    const postDeleteGame = [
+        validateGameId,
+        async (req, res) => {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                throw new CustomNotFoundError("Game Not Found!");
+            }
+            const { gameId } = matchedData(req);
+
+            const game = await database.getGameDetailsById(gameId);
+
+            if (!game) {
+                throw new CustomNotFoundError("Game Not Found!");
+            }
+
+            await database.deleteGame(gameId);
+            res.redirect("/");
+        },
+    ];
+
     return {
         getGameDetails,
         getNewForm,
         postNewForm,
         getUpdateForm,
         postUpdateForm,
+        postDeleteGame,
     };
 };
 
