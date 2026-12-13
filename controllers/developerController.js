@@ -47,6 +47,7 @@ const createDeveloperController = (database) => {
                 developer,
                 developerGames,
                 formAction: `${developerId}/edit`,
+                deleteAction: `${developerId}/delete`
             });
         },
     ];
@@ -171,12 +172,47 @@ const createDeveloperController = (database) => {
         },
     ];
 
+    const postDeleteDeveloper = [
+        validateDeveloperId,
+        async (req, res) => {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                throw new CustomNotFoundError("Developer Not Found!");
+            }
+            const { developerId } = matchedData(req);
+
+            const developer = await database.getOneDeveloperById(developerId);
+
+            if (!developer) {
+                throw new CustomNotFoundError("Developer Not Found!");
+            }
+
+            const games = await database.getGamesByDeveloperId(developerId);
+
+            if (games.length > 0) {
+                return res.status(400).render("developers/developerDetails", {
+                    developer,
+                    developerGames : games,
+                    errors: [
+                        { msg: `Cannot delete developer ${developer.name} because it still has ${games.length} game(s) linked to it. Reassign to another developer or delete these game(s) first.` },
+                    ],
+                    formAction: `${developerId}/edit`,
+                    deleteAction: `${developerId}/delete`
+                });
+            }
+
+            await database.deleteDeveloper(developerId);
+            res.redirect("/");
+        },
+    ];
+
     return {
         getDeveloper,
         getNewForm,
         postNewForm,
         getUpdateForm,
         postUpdateForm,
+        postDeleteDeveloper
     };
 };
 
