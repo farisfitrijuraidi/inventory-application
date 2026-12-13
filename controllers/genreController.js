@@ -36,6 +36,7 @@ const createGenreController = (database) => {
                 genre,
                 genreGames,
                 formAction: `${genreId}/edit`,
+                deleteAction: `${genreId}/delete`
             });
         },
     ];
@@ -147,12 +148,47 @@ const createGenreController = (database) => {
         },
     ];
 
+    const postDeleteGenre = [
+        validateGenreId,
+        async (req, res) => {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                throw new CustomNotFoundError("Genre Not Found!");
+            }
+            const { genreId } = matchedData(req);
+
+            const genre = await database.getOneGenreById(genreId);
+
+            if (!genre) {
+                throw new CustomNotFoundError("Genre Not Found!");
+            }
+
+            const games = await database.getGamesByGenreId(genreId);
+
+            if (games.length > 0) {
+                return res.status(400).render("genres/genreDetails", {
+                    genre,
+                    genreGames : games,
+                    errors: [
+                        { msg: `Cannot delete ${genre.label} genre because it still has ${games.length} game(s) linked to it. Reassign to another genre or delete these game(s) first.` },
+                    ],
+                    formAction: `${genreId}/edit`,
+                    deleteAction: `${genreId}/delete`
+                });
+            }
+
+            await database.deleteGenre(genreId);
+            res.redirect("/");
+        },
+    ];
+
     return {
         getGenre,
         getNewForm,
         postNewForm,
         getUpdateForm,
         postUpdateForm,
+        postDeleteGenre
     };
 };
 

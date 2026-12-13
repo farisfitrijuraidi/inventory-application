@@ -5,6 +5,7 @@
 </head>
 <body>
     <h1><%= genre.label %></h1>
+    <%- include("../partials/errors.ejs") %>
     <a href="/genres/<%= formAction %>">Edit Genre</a>
     <div>
         <% if (genreGames.length === 0) { %>
@@ -17,6 +18,9 @@
             </ul>
         <% } %>
     </div>
+    <form method="post" action="/genres/<%= deleteAction %>">
+        <button type="submit" onclick="return confirm('Delete this genre?');">Delete</button>
+    </form>
     <a href="/">Home</a>
 </body>
 </html>
