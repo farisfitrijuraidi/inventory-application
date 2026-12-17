@@ -1,26 +1,26 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <title><%= genre.label %></title>
-</head>
+<%- include("../partials/head.ejs") %>
 <body>
-    <h1><%= genre.label %></h1>
-    <%- include("../partials/errors.ejs") %>
-    <a href="/genres/<%= formAction %>">Edit Genre</a>
-    <div>
-        <% if (genreGames.length === 0) { %>
-            <p>Game list is empty</p>
-        <% } else { %> 
-            <ul>
-                <% for (const game of genreGames) { %>
-                        <%- include('../games/game', { game }); %>
-                <% } %>
-            </ul>
-        <% } %>
-    </div>
-    <form method="post" action="/genres/<%= deleteAction %>">
-        <button type="submit" onclick="return confirm('Delete this genre?');">Delete</button>
-    </form>
-    <a href="/">Home</a>
+    <%- include("../partials/navbar.ejs") %>
+    <main class="nav-main">
+        <h1><%= genre.label %></h1>
+        <%- include("../partials/errors.ejs") %>
+        <a href="/genres/<%= formAction %>">Edit Genre</a>
+        <div>
+            <% if (genreGames.length === 0) { %>
+                <p>Game list is empty</p>
+            <% } else { %>
+                <ul>
+                    <% for (const game of genreGames) { %>
+                            <%- include('../games/game', { game }); %>
+                    <% } %>
+                </ul>
+            <% } %>
+        </div>
+        <form method="post" action="/genres/<%= deleteAction %>">
+            <button type="submit" onclick="return confirm('Delete this genre?');">Delete</button>
+        </form>
+    </main>
 </body>
 </html>

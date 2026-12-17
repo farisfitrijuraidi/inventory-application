@@ -1,0 +1,220 @@
+:root {
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --font-headline: 'Alata', sans-serif;
+    --font-title-body: 'Instrument Sans', sans-serif;
+    --border-radius-small: 6px;
+    --border-radius-default: 8px;
+    --border-radius-lg: 12px;
+    --color-main-text-color: #EDEDED;
+    --color-primary: #60A5FA;
+    --color-secondary: #94A3B8;
+    --color-surface: #0F172A;    
+    --color-primary-container: #1E3A5F;
+    --color-surface-container-low: #131C31;
+    --color-surface-container: #1E293B;
+    --color-surface-container-high: #273549;
+    --color-outline: #475569;
+    --color-outline-variant: #334155;
+    --color-error: #DC2626;
+    --color-error-container: #450A0A;
+    --color-error-border: #991B1B;
+}
+
+@font-face {
+    font-family: 'Alata';
+    src: url('./fonts/Alata-Regular.woff2') format('woff2'),
+        url('./fonts/Alata-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Instrument Sans';
+    src: url('./fonts/InstrumentSans-Medium.woff2') format('woff2'),
+        url('./fonts/InstrumentSans-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Instrument Sans';
+    src: url('./fonts/InstrumentSans-Bold.woff2') format('woff2'),
+        url('./fonts/InstrumentSans-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Instrument Sans';
+    src: url('./fonts/InstrumentSans-SemiBold.woff2') format('woff2'),
+        url('./fonts/InstrumentSans-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Instrument Sans';
+    src: url('./fonts/InstrumentSans-Regular.woff2') format('woff2'),
+        url('./fonts/InstrumentSans-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  background-color: var(--color-surface);
+  color: var(--color-main-text-color);
+  font-family: var(--font-title-body);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+select,
+button,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+.partial-li {
+    list-style: none;
+    background-color: var(--color-surface-container-high);
+    border-radius: var(--border-radius-default);
+}
+
+.partial-li:hover {
+    filter: brightness(120%);
+}
+
+.index-h1, 
+.index-h2 {
+    font-family: var(--font-headline);
+}
+
+.index-h1 {
+    margin-bottom: var(--space-md);
+}
+
+.index-h2 {
+    border-bottom: 1px solid var(--color-outline-variant);
+    padding-bottom: var(--space-sm);
+}
+
+/* head.ejs */
+
+
+/* navbar.ejs */
+header {
+    width: 100%;
+    background-color: var(--color-surface-container);
+    border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.inner-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: var(--space-sm);
+    column-gap: var(--space-xl);
+}
+
+.game-inventory {
+    color: var(--color-main-text-color);
+    font-weight: 600;
+    font-size: large;
+}
+
+.game-inventory:hover {
+    color: var(--color-main-text-color);
+}
+
+.top-navbar {
+    display: flex;
+    column-gap: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.nav-main {
+    padding: var(--space-md) var(--space-lg);
+    width: min(90%, 1200px);
+    margin: 0 auto;
+}
+
+/* index.ejs */
+.index-inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-xl);
+}
+
+.index-genre,
+.index-developer {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-md);
+}
+
+.index-ul {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-sm);
+}
+
+.view-link {
+    color: var(--color-primary);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-md);
+    column-gap: var(--space-lg);
+}
+
+.p-list {
+    font-weight: 600;
+    color: var(--color-main-text-color);
+}
+

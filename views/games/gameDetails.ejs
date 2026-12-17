@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <title><%= game.game_name %></title>
-</head>
+<%- include("../partials/head.ejs") %>
 <body>
-    <h1><%= game.game_name %></h1>
-    <a href="/games/<%= formAction %>">Edit Game</a>
-    <div>
-        <p>Price: RM <%= game.price_rm %></p>
-        <p>Rating: <%= game.rating_ign ? game.rating_ign : 'No Rating Yet!' %></p>
-        <p>Release Year: <%= game.release_year %></p>
-        <p>Genre: <a href="/genres/<%= game.genre_id %>"><%= game.label %></a></p>
-        <p>Developer: <a href="/developers/<%= game.developer_id %>"><%= game.developer_name %></a></p>
-        <p>Stock amount: <%= game.stock_amount %></p>
-    </div>
-    <form method="post" action="/games/<%= deleteAction %>">
-        <button type="submit" onclick="return confirm('Delete this game?');">Delete</button>
-    </form>
-    <a href="/">Home</a>
+    <%- include("../partials/navbar.ejs") %>
+    <main class="nav-main">
+        <h1><%= game.game_name %></h1>
+        <a href="/games/<%= formAction %>">Edit Game</a>
+        <div>
+            <p>Price: RM <%= game.price_rm %></p>
+            <p>Rating: <%= game.rating_ign ? game.rating_ign : 'No Rating Yet!' %></p>
+            <p>Release Year: <%= game.release_year %></p>
+            <p>Genre: <a href="/genres/<%= game.genre_id %>"><%= game.label %></a></p>
+            <p>Developer: <a href="/developers/<%= game.developer_id %>"><%= game.developer_name %></a></p>
+            <p>Stock amount: <%= game.stock_amount %></p>
+        </div>
+        <form method="post" action="/games/<%= deleteAction %>">
+            <button type="submit" onclick="return confirm('Delete this game?');">Delete</button>
+        </form>
+    </main>
 </body>
 </html>

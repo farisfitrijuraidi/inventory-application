@@ -1,36 +1,37 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <title><%= title %></title>
-</head>
+<%- include("partials/head.ejs") %>
 <body>
-    <h1><%= title %></h1>
-    <a href="/games/new">Add Game</a>
-    <div>
-        <h2>All Genres</h2>
-        <a href="/genres/new">Add Genre</a>
-        <% if (allGenres.length === 0) { %>
-            <p>Genre list is empty</p>
-        <% } else { %> 
-            <ul>
-                <% for (const genre of allGenres) { %>
-                        <%- include('genres/genre', { genre }); %>
+    <%- include("partials/navbar.ejs") %>
+    <main class="nav-main">
+        <h1 class="index-h1">Browse by Category</h1>
+        <div class="index-inner">
+            
+            <div class="index-genre">
+                <h2 class="index-h2">Genres</h2>
+                <% if (allGenres.length === 0) { %>
+                    <p>Genre list is empty</p>
+                <% } else { %>
+                    <ul class="index-ul">
+                        <% for (const genre of allGenres) { %>
+                                <%- include('genres/genre', { genre }); %>
+                        <% } %>
+                    </ul>
                 <% } %>
-            </ul>
-        <% } %>
-    </div>
-    <div>
-        <h2>All Developers</h2>
-        <a href="/developers/new">Add Developer</a>
-        <% if (allDevelopers.length === 0) { %>
-            <p>Developer list is empty</p>
-        <% } else { %>
-            <ul>
-                <% for (const developer of allDevelopers) { %>
-                        <%- include('developers/developer', { developer }); %>
+            </div>
+            <div class="index-developer">
+                <h2 class="index-h2">Developers</h2>
+                <% if (allDevelopers.length === 0) { %>
+                    <p>Developer list is empty</p>
+                <% } else { %>
+                    <ul class="index-ul">
+                        <% for (const developer of allDevelopers) { %>
+                                <%- include('developers/developer', { developer }); %>
+                        <% } %>
+                    </ul>
                 <% } %>
-            </ul>
-        <% } %>
-    </div>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
