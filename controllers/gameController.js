@@ -34,7 +34,7 @@ const validateGame = [
         .toFloat(),
     body("stock_amount")
         .isInt({ min: 0, max: 2147483647 })
-        .withMessage("Stock amount must be between 0 and 2147483647")
+        .withMessage("Stock amount must be between 0 and 2147483647!")
         .bail()
         .toInt(),
     body("genre_id")

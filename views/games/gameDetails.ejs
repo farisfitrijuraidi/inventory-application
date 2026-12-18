@@ -3,19 +3,40 @@
 <%- include("../partials/head.ejs") %>
 <body>
     <%- include("../partials/navbar.ejs") %>
-    <main class="nav-main">
-        <h1><%= game.game_name %></h1>
-        <a href="/games/<%= formAction %>">Edit Game</a>
-        <div>
-            <p>Price: RM <%= game.price_rm %></p>
-            <p>Rating: <%= game.rating_ign ? game.rating_ign : 'No Rating Yet!' %></p>
-            <p>Release Year: <%= game.release_year %></p>
-            <p>Genre: <a href="/genres/<%= game.genre_id %>"><%= game.label %></a></p>
-            <p>Developer: <a href="/developers/<%= game.developer_id %>"><%= game.developer_name %></a></p>
-            <p>Stock amount: <%= game.stock_amount %></p>
+    <main class="nav-main game-details-main">
+        <div class="h1-a">
+            <h1 class="details-h1"><%= game.game_name %></h1>
+            <a class="edit-link" href="/games/<%= formAction %>">Edit Game</a>
         </div>
-        <form method="post" action="/games/<%= deleteAction %>">
-            <button type="submit" onclick="return confirm('Delete this game?');">Delete</button>
+        <div class="linked-games-container game-details">
+            <div class="price game-details-container">
+                <span>Price</span>
+                <span>RM <%= game.price_rm %></span>
+            </div>
+            <div class="rating game-details-container">
+                <span>Rating</span>
+                <span><%= game.rating_ign ? game.rating_ign : 'No Rating Yet!' %></span>
+            </div>
+            <div class="release-year game-details-container">
+                <span>Release Year</span>
+                <span><%= game.release_year %></span>
+            </div>
+            <div class="stock-amount game-details-container">
+                <span>Stock Amount</span>
+                <span><%= game.stock_amount %></span>
+            </div>
+            <div class="genre game-details-container">
+                <span>Genre</span>
+                <a class="genre-link" href="/genres/<%= game.genre_id %>"><%= game.label %></a>
+            </div>
+            <div class="developer game-details-container">
+                <span>Developer</span>
+                <a class="developer-link" href="/developers/<%= game.developer_id %>"><%= game.developer_name %></a>
+            </div>
+            
+        </div>
+        <form class="delete-button-form" method="post" action="/games/<%= deleteAction %>">
+            <button class="delete-button" type="submit" onclick="return confirm('Delete this game?');">Delete</button>
         </form>
     </main>
 </body>
