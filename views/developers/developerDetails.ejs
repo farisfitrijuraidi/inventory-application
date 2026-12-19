@@ -6,7 +6,7 @@
     <main class="nav-main">
         <div class="h1-a">
             <h1 class="details-h1"><%= developer.country ? `${developer.name} - ${developer.country}` : developer.name %></h1>
-            <a class="edit-link" href="/developers/<%= formAction %>">Edit Developer</a>
+            <a class="edit-link button" href="/developers/<%= formAction %>">Edit Developer</a>
         </div>
         <%- include("../partials/errors.ejs") %>
         <div class="linked-games-container">
@@ -22,7 +22,7 @@
             <% } %>
         </div>
         <form class="delete-button-form" method="post" action="/developers/<%= deleteAction %>">
-            <button class="delete-button" type="submit" onclick="return confirm('Delete this developer?');">Delete</button>
+            <button class="delete button" type="submit" onclick="return confirm('Delete this developer?');">Delete</button>
         </form>
     </main>
 </body>

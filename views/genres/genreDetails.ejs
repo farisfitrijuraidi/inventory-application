@@ -6,7 +6,7 @@
     <main class="nav-main">
         <div class="h1-a">
             <h1 class="details-h1"><%= genre.label %></h1>
-            <a class="edit-link" href="/genres/<%= formAction %>">Edit Genre</a>
+            <a class="edit-link button" href="/genres/<%= formAction %>">Edit Genre</a>
         </div>
         <%- include("../partials/errors.ejs") %>
         <div class="linked-games-container">
@@ -22,7 +22,7 @@
             <% } %>
         </div>
         <form class="delete-button-form" method="post" action="/genres/<%= deleteAction %>">
-            <button class="delete-button" type="submit" onclick="return confirm('Delete this genre?');">Delete</button>
+            <button class="delete button" type="submit" onclick="return confirm('Delete this genre?');">Delete</button>
         </form>
     </main>
 </body>

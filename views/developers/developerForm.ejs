@@ -3,20 +3,26 @@
 <%- include("../partials/head.ejs") %>
 <body>
     <%- include("../partials/navbar.ejs") %>
-    <main class="nav-main">
-        <h1><%= title %></h1>
+    <main class="nav-main form-main">
+        <h1 class="form-h1"><%= title %></h1>
         <%- include("../partials/errors.ejs") %>
-        <form method="POST" action="/developers/<%= formAction %>">
-            <label>
-                Developer
-                <input name="name" id="name" type="text" value="<%= locals.developer ? locals.developer.name : '' %>" required>
+        <form class="form" id="create-form" method="POST" action="/developers/<%= formAction %>">
+            <label class="label-form">
+                <span>Developer</span>
+                <span class="input-span">
+                    <input name="name" id="name" type="text" value="<%= locals.developer ? locals.developer.name : '' %>" required>
+                    <span class="x-error"></span>
+                </span>
             </label>
-            <label>
-                Country
-                <input name="country" id="country" type="text" value="<%= locals.developer ? locals.developer.country : '' %>">
+            <label class="label-form">
+                <span>Country (optional)</span>
+                <span class="input-span">
+                    <input name="country" id="country" type="text" placeholder="e.g. Malaysia" value="<%= locals.developer ? locals.developer.country : '' %>">
+                    <span class="x-error"></span>
+                </span>
             </label>
-            <button type="submit">Submit</button>
         </form>
+        <div class="submit-button-container"><button class="submit button" type="submit" form="create-form">Submit</button></div>
     </main>
 </body>
 </html>

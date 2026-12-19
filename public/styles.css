@@ -24,6 +24,8 @@
     --color-error-container: #450A0A;
     --color-error-border: #991B1B;
     --color-error-text: rgb(253, 134, 134);
+    --color-input-placeholder: #9ca3af;
+    --color-focus: #2563eb;
 }
 
 @font-face {
@@ -136,7 +138,8 @@ a:hover {
 
 .index-h1, 
 .index-h2,
-.details-h1 {
+.details-h1,
+.form-h1 {
     font-family: var(--font-headline);
 }
 
@@ -148,9 +151,6 @@ a:hover {
     border-bottom: 1px solid var(--color-outline-variant);
     padding-bottom: var(--space-sm);
 }
-
-/* head.ejs */
-
 
 /* navbar.ejs */
 header {
@@ -255,16 +255,19 @@ header {
     row-gap: var(--space-sm);
 }
 
+.button {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--border-radius-default);
+}
+
+.button:hover {
+    filter: brightness(120%);
+}
+
 .edit-link {
     background-color: var(--color-surface-container-high);
     color: var(--color-primary);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--border-radius-default);
     border: 1px solid var(--color-outline-variant);
-}
-
-.edit-link:hover {
-    filter: brightness(120%);
 }
 
 .linked-games {
@@ -288,17 +291,14 @@ header {
     
 }
 
-.delete-button {
-    padding: var(--space-sm) var(--space-md);
+.delete {
     background-color: var(--color-error);
-    border-radius: var(--border-radius-default);
     border: none;
     color: var(--color-main-text-color);
     font-weight: 600;
 }
 
-.delete-button:hover {
-    filter: brightness(120%);
+.delete:hover {
     cursor: pointer;
 } 
 
@@ -307,11 +307,17 @@ header {
 }
 
 /* gameDetails.ejs */
-.game-details-main {
+.game-details-main,
+.form-main {
     background-color: var(--color-surface-container-high);
     margin-top: var(--space-lg);
     border-radius: var(--border-radius-default);
     border: 1px solid var(--color-outline-variant);
+}
+
+.form-main {
+    margin-bottom: var(--space-lg);
+    width: min(90%, 700px);
 }
 
 .game-details {
@@ -345,5 +351,94 @@ header {
 .genre-link:hover,
 .developer-link:hover {
     filter: brightness(120%);
+}
+
+/* form */
+.form-h1 {
+    border-bottom: 1px solid var(--color-outline-variant);
+    padding-bottom: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.form,
+.label-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form {
+    row-gap: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.label-form {
+    row-gap: var(--space-sm);
+}
+
+.label-form span {
+    font-weight: 600;
+}
+
+.input-span,
+input,
+select {
+    width: 100%;
+}
+
+.input-span {
+    display: flex;
+    align-items: center;
+    column-gap: var(--space-xs);
+}
+
+input,
+select {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--border-radius-default);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+    color: var(--color-main-text-color);
+}
+
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--color-error-border);
+}
+
+input:user-invalid + span::before,
+select:user-invalid + span::before {
+    content: "✖";
+    color: var(--color-error);
+}
+
+input::placeholder {
+    color: var(--color-input-placeholder);
+}
+
+.submit {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: var(--space-md);
+}
+
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid transparent; 
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.x-error {
+    min-width: 15px;
+}
+
+.submit-button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 19px;
 }
 
